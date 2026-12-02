@@ -1,0 +1,113 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+4 0 obj
+<< /Length 3575 >>
+stream
+BT /F2 18 Tf 0.06 0.09 0.16 rg 50 785 Td (ShopFlow POS & Ordering SaaS) Tj ET
+BT /F1 11 Tf 0.15 0.39 0.92 rg 50 761 Td (Backend Developer Architecture & API Specification \(v1.0\)) Tj ET
+0.15 0.39 0.92 RG 1.5 w 50 743 m 545 743 l S
+BT /F2 13 Tf 0.12 0.23 0.54 rg 50 719 Td (1. Multi-Tenant Architecture & RBAC) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 50 701 Td (ShopFlow is a multi-tenant restaurant SaaS platform. Every operational record must be scoped) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 50 688 Td (to a Restaurant \(restaurant_id\) and, where applicable, a Branch \(branch_id\).) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 671 Td (- Tenant Isolation: Restaurant A must never query, modify, or delete Restaurant B records.) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 658 Td (  All queries must filter by restaurant_id from the verified JWT/session token.) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 643 Td (- Owner Role: Full access across all branches, including Branches, Staff, Settings, and) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 630 Td (  Billing.) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 615 Td (- Manager Role: Scoped strictly to their assigned branch_id. Cannot access or mutate other) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 602 Td (  branches.) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 587 Td (- Auth Context: { userId, restaurantId, role: 'owner' | 'manager', branchId?: string }) Tj ET
+BT /F2 13 Tf 0.12 0.23 0.54 rg 50 566 Td (2. Core Database Schema) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 548 Td (- restaurants: id, slug \(unique\), name, gst_number, currency, default_tax_pct) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 533 Td (- branches: id, restaurant_id, name, address, phone, active) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 518 Td (- staff_users: id, restaurant_id, branch_id, name, email, password_hash, role, on_duty) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 503 Td (- categories: id, restaurant_id, name, description, icon, display_order, active) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 488 Td (- products: id, restaurant_id, category_id, name, sku, selling_price, cost_price,) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 475 Td (  tax_category, dietary, available, pos_available, qr_available, track_stock, stock_qty,) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 462 Td (  low_stock_threshold, status) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 447 Td (- product_variants: id, product_id, name, price) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 432 Td (- modifier_groups & modifier_options: selection_type, required, min_sel, max_sel, price) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 417 Td (- combos: id, restaurant_id, name, combo_price, original_price, valid_from, valid_to,) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 404 Td (  active) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 389 Td (- tables: id, restaurant_id, branch_id, table_number, zone, seats, status) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 374 Td (- qr_codes: id, restaurant_id, branch_id, table_id, name, type, status, token \(unique\),) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 361 Td (  expires_at, scan_count) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 346 Td (- orders & order_items: order_number, restaurant_id, branch_id, table_id, customer_name,) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 333 Td (  type, source, payment_method, payment_status, status, subtotal, tax, total_amount) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 318 Td (- inventory_items, customers, expenses: all scoped by restaurant_id and branch_id) Tj ET
+BT /F1 8.5 Tf 0.45 0.5 0.58 rg 50 32 Td (ShopFlow Backend Developer Guide - Page 1 of 2) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 3835 >>
+stream
+BT /F2 13 Tf 0.12 0.23 0.54 rg 50 779 Td (3. REST API Endpoints Specification) Tj ET
+BT /F2 10.5 Tf 0.06 0.09 0.16 rg 50 757 Td (3.1 Authentication) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 742 Td (- POST /api/auth/login - Authenticate { email, password }, return HTTP-only session or) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 729 Td (  JWT.) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 714 Td (- POST /api/auth/logout - Invalidate active session / refresh token.) Tj ET
+BT /F2 10.5 Tf 0.06 0.09 0.16 rg 50 695 Td (3.2 QR Code Management \(Admin & Public\)) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 680 Td (- GET /api/qr - List restaurant, branches, tables, qrCodes, and stats \(branch-scoped for) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 667 Td (  managers\).) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 652 Td (- POST /api/qr - Create QR { branchId, tableId, name, type, status, expiresAt,) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 639 Td (  allowDuplicateActive }. Generate 12-byte base64url token. Reject duplicate active QR on) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 626 Td (  same table with 409.) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 611 Td (- PATCH /api/qr/:id - Edit QR, toggle status, or regenerateToken: true \(invalidates old) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 598 Td (  token\).) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 583 Td (- DELETE /api/qr/:id - Delete QR code after tenant and branch authorization check.) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 568 Td (- GET /api/public/qr/:restaurantSlug/:qrToken - Validate token, reject inactive \(403\) or) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 555 Td (  expired \(410\), increment real scan_count, return restaurant, table, qrType, and menu.) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 540 Td (- POST /api/public/qr/:restaurantSlug/:qrToken - Place customer order. Reject if menu_only) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 527 Td (  or inactive \(403\).) Tj ET
+BT /F2 10.5 Tf 0.06 0.09 0.16 rg 50 508 Td (3.3 Product Catalog & Operations) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 493 Td (- GET/POST /api/products, PATCH/DELETE /api/products/:id - Full product CRUD with) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 480 Td (  variants, modifiers, branch & POS/QR flags.) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 465 Td (- GET/POST /api/categories, PATCH /api/categories/reorder - Category CRUD and display) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 452 Td (  ordering.) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 437 Td (- GET/POST /api/variants, /api/addons, /api/combos - Variant groups, add-ons, and combo) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 424 Td (  deals.) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 409 Td (- GET/POST /api/orders, PATCH /api/orders/:id/status - Order lifecycle \(pending ->) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 396 Td (  preparing -> ready -> completed | cancelled\) & payment status.) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 381 Td (- GET/POST /api/inventory, /api/tables, /api/staff, /api/customers, /api/expenses,) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 368 Td (  /api/reports/sales, /api/settings) Tj ET
+BT /F2 13 Tf 0.12 0.23 0.54 rg 50 347 Td (4. Security & Production Checklist) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 329 Td (- Never expose internal database IDs in public QR URLs; always route via cryptographic) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 316 Td (  qrToken.) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 301 Td (- Compute order subtotals, discounts, and GST server-side from database prices.) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 286 Td (- Apply rate limiting on /api/auth/login and /api/public/qr/*.) Tj ET
+BT /F1 9.5 Tf 0.2 0.25 0.33 rg 56 271 Td (- Emit WebSocket/SSE events on new orders and KDS status changes for real-time sync.) Tj ET
+BT /F1 8.5 Tf 0.45 0.5 0.58 rg 50 32 Td (ShopFlow Backend Developer Guide - Page 2 of 2) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Type /Catalog /Pages 3 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000000217 00000 n 
+0000003844 00000 n 
+0000003980 00000 n 
+0000007867 00000 n 
+0000008003 00000 n 
+trailer
+<< /Size 9 /Root 8 0 R >>
+startxref
+8052
+%%EOF
